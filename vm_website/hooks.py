@@ -29,7 +29,7 @@ app_license = "mit"
 # app_include_js = "/assets/vm_website/js/vm_website.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/vm_website/css/vm_website.css"
+web_include_css = "/assets/vm_website/css/item_pages.css"
 # web_include_js = "/assets/vm_website/js/vm_website.js"
 
 # include custom scss in every website theme (without file extension ".scss")

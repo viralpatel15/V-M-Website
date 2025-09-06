@@ -1,0 +1,91 @@
+<!-- Contact Us CTA -->
+<div class="contact-cta py-5 text-center text-white">
+  <div class="container mt-5">
+    <h2 class="fw-bold display-5 mb-3">🚀 Ready to Upgrade Your Lifestyle?</h2>
+    <p class="lead mb-4">
+      Discover premium products and world-class solutions tailored just for you.  
+      Let’s connect and make your dream setup a reality!
+    </p>
+    <a href="/contact-us" class="btn btn-cta px-5 py-3 rounded-pill">
+      ✉️ Contact Us Today
+    </a>
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+  .contact-cta {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    background-size: 200% auto;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-cta::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 10%, transparent 70%);
+    animation: pulse 6s linear infinite;
+    z-index: 0;
+  }
+
+  .contact-cta .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-cta {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    background-size: 200% auto;
+    color: #fff !important;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: 0.5s;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: inline-block;
+    text-align: center;
+  }
+
+  .btn-cta:hover {
+    background-position: right center;
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+  }
+
+  @keyframes pulse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* ✅ Mobile Responsive */
+  @media (max-width: 768px) {
+    .contact-cta h2 {
+      font-size: 1.8rem;
+    }
+    .contact-cta p {
+      font-size: 1rem;
+      padding: 0 15px;
+    }
+    .btn-cta {
+      font-size: 1rem;
+      padding: 12px 25px;
+      width: 90%;
+      max-width: 320px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-cta h2 {
+      font-size: 1.5rem;
+    }
+    .contact-cta p {
+      font-size: 0.9rem;
+    }
+  }
+</style>

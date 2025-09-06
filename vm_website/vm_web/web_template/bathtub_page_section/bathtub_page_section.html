@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Bathtub Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        
+        .section-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        
+        .product-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .media-column {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .details-column {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: #fff;
+        }
+        
+        .main-media {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .main-media img, .main-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .main-media:hover img {
+            transform: scale(1.05);
+        }
+        
+        .media-gallery {
+            display: flex;
+            padding: 10px 0;
+            gap: 10px;
+        }
+        
+        .gallery-item {
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            overflow: hidden;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover, .gallery-item.active {
+            opacity: 1;
+            border-color: #3498db;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            margin-bottom: 25px;
+            color: #7f8c8d;
+            line-height: 1.8;
+        }
+        
+        .product-features {
+            margin-bottom: 25px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ecf0f1;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+        
+        .btn-outline:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .media-column, .details-column {
+                flex: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .badge-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .badge-success {
+            background: #2ecc71;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section-title">
+            <h1>Premium Bathtub Collection</h1>
+            <p>Experience the ultimate in relaxation and luxury</p>
+        </div>
+        
+        <div class="product-showcase">
+            <div class="media-column">
+
+                <div class="main-media">
+                    {% if image1 %}
+                    <img src="{{ image1 }}" alt="Luxury Soaking Bathtub" id="main-media-item">
+                    {% endif %}
+                </div>
+                <div class="media-gallery">
+                    {% if image2 %}
+                    <div class="gallery-item active" data-type="image" data-src="{{ image2 }}">
+                        <img src="{{ image2 }}" alt="Thumbnail 1">
+                    </div>
+                    {% endif %}
+                    {% if image3 %}
+                    <div class="gallery-item" data-type="image" data-src="{{ image3 }}">
+                        <img src="{{ image3 }}" alt="Thumbnail 2">
+                    </div>
+                    {% endif %}
+                    {% if image4 %}
+                    <div class="gallery-item" data-type="image" data-src="{{ image4 }}">
+                        <img src="{{ image4 }}" alt="Thumbnail 3">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="details-column">
+                <h2 class="product-title">{{ title }}</h2>
+                <div class="badge badge-primary">Bestseller</div>
+                <div class="badge badge-success">In Stock</div>
+                
+                <div class="product-price">&#8377; {{ price }}</div>
+                
+                <p class="product-description">
+                    {{ description }}
+                </p>
+                
+                <div class="product-features">
+                    <h3>Features</h3>
+                    <ul class="feature-list">
+                        {% if feature1 %}
+                        <li><i class="fas fa-check"></i> {{ feature1 }}</li>
+                        {% endif %}
+                        {% if feature2 %}
+                        <li><i class="fas fa-check"></i> {{ feature2 }}</li>
+                        {% endif %}
+                        {% if feature3 %}
+                        <li><i class="fas fa-check"></i> {{ feature3 }}</li>
+                        {% endif %}
+                        {% if feature4 %}
+                        <li><i class="fas fa-check"></i> {{ feature4 }}</li>
+                        {% endif %}
+                        {% if feature5 %}
+                        <li><i class="fas fa-check"></i> {{ feature5 }}</li>
+                        {% endif %}
+                        {% if feature6 %}
+                        <li><i class="fas fa-check"></i> {{ feature6 }}</li>
+                        {% endif %}
+                        {% if feature7 %}
+                        <li><i class="fas fa-check"></i> {{ feature7 }}</li>
+                        {% endif %}
+                        {% if feature8 %}
+                        <li><i class="fas fa-check"></i> {{ feature8 }}</li>
+                        {% endif %}
+                        {% if feature9 %}
+                        <li><i class="fas fa-check"></i> {{ feature9 }}</li>
+                        {% endif %}
+                        {% if feature10 %}
+                        <li><i class="fas fa-check"></i> {{ feature10 }}</li>
+                        {% endif %}
+                        {% if feature11 %}
+                        <li><i class="fas fa-check"></i> {{ feature11 }}</li>
+                        {% endif %}
+                        {% if feature12 %}
+                        <li><i class="fas fa-check"></i> {{ feature12 }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const mainMedia = document.getElementById('main-media-item');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove active class from all items
+                    galleryItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    const mediaType = this.getAttribute('data-type');
+                    const mediaSrc = this.getAttribute('data-src');
+                    
+                    if (mediaType === 'image') {
+                        mainMedia.src = mediaSrc;
+                        mainMedia.alt = this.querySelector('img').alt;
+                        mainMedia.style.display = 'block';
+                    } else if (mediaType === 'video') {
+                        mainMedia.style.display = 'none';
+                        // In a real implementation, you would embed the video player here
+                        alert('Video playback would start here. URL: ' + mediaSrc);
+                    }
+                });
+            });
+            
+            // Simulate video functionality
+            const videoThumbnail = document.querySelector('[data-type="video"]');
+            videoThumbnail.addEventListener('click', function() {
+                // This would be replaced with actual video embedding code
+                console.log('Video selected: ' + this.getAttribute('data-src'));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<style>
+  .btn-animated {
+    background: linear-gradient(90deg, #007bff, #6610f2);
+    background-size: 200% auto;
+    color: #fff !important;
+    font-weight: 600;
+    transition: 0.5s;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: inline-block;
+    text-decoration: none;
+  }
+  .btn-animated:hover {
+    background-position: right center;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 768px) {
+    .combo-section h2 {
+      font-size: 1.6rem;
+      text-align: center;
+    }
+    .combo-section p,
+    .combo-section ul {
+      text-align: center;
+    }
+    .combo-section ul {
+      padding-left: 0;
+    }
+    .combo-section .btn-animated {
+      display: block;
+      margin: 20px auto 0;
+      font-size: 1rem;
+    }
+    .combo-images .col-6 {
+      padding: 6px;
+    }
+    .combo-images img {
+      border-radius: 12px;
+    }
+  }
+</style>
+
+<div class="container my-5 combo-section" id="explore">
+  <div class="row g-4 align-items-center">
+
+    <!-- Combo Info -->
+    <div class="col-lg-5 col-md-6 col-12 text-md-start text-center">
+      <h2 class="fw-bold">Luxury Combo Set</h2>
+      <p class="text-muted">
+        Get our best-selling Shower Panel + Jacuzzi Bathtub together 
+        for a perfect bathroom upgrade.
+      </p>
+      <ul class="list-unstyled d-inline-block text-start">
+        <li>✔ Premium Double-Seater Jacuzzi</li>
+        <li>✔ Multi-function Shower Panel</li>
+        <li>✔ Modern Design with Warranty</li>
+      </ul>
+      <a href="#shop-now" 
+        class="btn btn-lg px-4 py-2 mt-3 btn-animated rounded-pill">
+        🛒 Shop Now
+      </a>
+    </div>
+
+    <!-- Combo Images -->
+    <div class="col-lg-7 col-md-6 col-12 combo-images">
+      <div class="row g-3">
+        <div class="col-6">
+          <img src="/files/jacuzzi-massage-tub.jpeg" class="img-fluid rounded shadow w-100" alt="Jacuzzi">
+        </div>
+        <div class="col-6">
+          <img src="/files/fb8c58b3-f73a-4d00-9691-62c888dfe41c.png" class="img-fluid rounded shadow w-100" alt="Shower Panel">
+        </div>
+        <div class="col-6">
+          <img src="/files/Hd8a5b3aa105a431a86e5b8625e42e281g.jpg" class="img-fluid rounded shadow w-100" alt="Head Shower">
+        </div>
+        <div class="col-6">
+          <img src="/files/Hdf279d8648b74274bdf79fe60a0d52e8o.jpg" class="img-fluid rounded shadow w-100" alt="Wash Basin">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

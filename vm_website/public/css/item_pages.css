@@ -1,0 +1,9 @@
+.btn-inquiry{
+    background: linear-gradient(90deg, #007bff, #6610f2);
+    background-size: 200% auto;
+    color: #fff;
+    font-weight: 600;
+    transition: 0.5s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border: none;
+}
